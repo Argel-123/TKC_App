@@ -23,6 +23,10 @@ let digit = document.getElementById('number');
 let specialChar = document.getElementById('special');
 let minlenght = document.getElementById('length');
 
+const googleBtn = document.getElementById('signin-google');
+const API_URL = 'https://tkc-app.onrender.com';
+
+
 const routes = {
     farmer: 'pages/farmer.html',
     DA: 'pages/DA.html'
@@ -77,8 +81,89 @@ password.addEventListener('input',()=> checkPassword(password.value));
     });
 
 
+// ===== Google sign-in =====
+const GOOGLE_WEB_CLIENT_ID = '721143276157-fgseuskhdbik27n7bbcjj35dtuhp5blk.apps.googleusercontent.com';
+const googleWebBtn = document.getElementById('google-web-btn');
+const isAndroidApp = !!(window.cordova && window.cordova.platformId === 'android');
 
+// Sends the Google ID token to the server, then opens the page for the role
+async function sendGoogleIdToken(idToken) {
+    const role = document.querySelector('select[name="role"]').value;
+    try {
+        const res = await fetch(API_URL + '/api/auth/google', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken, role })
+        });
+        const result = await res.json();
+        if (!res.ok) {
+            alert(result.error || 'Google sign-in failed.');
+            return;
+        }
 
+        const destination = routes[result.role];
+        if (!destination) {
+            alert('Role access denied. Account role: ' + result.role);
+            return;
+        }
+
+        if (result.role !== role) {
+            alert('This Google account is registered as ' + result.role + '.');
+        }
+
+        localStorage.setItem('tkcUser', JSON.stringify({ username: result.username, role: result.role }));
+        window.location.href = destination;
+    } catch (err) {
+        console.error(err);
+        alert('could not reach the server.');
+    }
+}
+if (isAndroidApp) {
+    // Android app: use the native Google plugin
+    googleWebBtn.style.display = 'none';
+
+    googleBtn.addEventListener('click', () => {
+        const role = document.querySelector('select[name="role"]').value;
+        if (!role) {
+            alert('Select your role first.');
+            return;
+        }
+        if (!window.plugins || !window.plugins.googleplus) {
+            alert('Google sign-in is not ready yet. Close the app and try again.');
+            return;
+        }
+        window.plugins.googleplus.login(
+            { webClientId: GOOGLE_WEB_CLIENT_ID },
+            (obj) => sendGoogleIdToken(obj.idToken),
+            (err) => alert('Google sign-in was cancelled or failed: ' + err)
+        );
+    });
+} else {
+    // Browser and hosted website: use Google's sign-in button
+    googleBtn.style.display = 'none';
+    loadGoogleWeb();
+}
+
+function loadGoogleWeb() {
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.onload = () => {
+        google.accounts.id.initialize({
+            client_id: GOOGLE_WEB_CLIENT_ID,
+            callback: (response) => sendGoogleIdToken(response.credential)
+        });
+        googleWebBtn.style.width = '100%';
+        google.accounts.id.renderButton(googleWebBtn, {
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            width: Math.max(200, Math.min(googleWebBtn.clientWidth, 400))
+        });
+    };
+    script.onerror = () => alert('Could not load Google sign-in. Check your internet connection.');
+    document.head.appendChild(script);
+}
 
 
 
@@ -86,7 +171,7 @@ password.addEventListener('input',()=> checkPassword(password.value));
     login.addEventListener('submit', async(e)=>{
         e.preventDefault();
 
-        const API_URL = 'https://tkc.onrender.com';
+        const API_URL = 'https://tkc-app.onrender.com';
         const data = Object.fromEntries(new FormData(login));
         let res;
         try{

@@ -2,22 +2,26 @@
 <widget id="com.TKC.tkc" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
     <name>TKC</name>
     <description>
-        A sample Apache Cordova application that responds to the deviceready event.
+        TKC is an AI-powered eggplant leaf disease classification application that works offline using DINOv2 technology. It helps farmers identify Healthy, Leaf Spot, Mosaic Virus, and Wilt while providing disease information and automatic data synchronization.
     </description>
-    <author email="posadasargeljoseph433@gmal.com" href="https://github.com/Argel-123?tab=repositories">
+    <author email="posadasargeljoseph433@gmail.com" href="https://github.com/Argel-123?tab=repositories">
         Posadas Hub Development
     </author>
     <access origin="https://www.google.com" />
+     <access origin="https://tkc-app.onrender.com" />
     <content src="index.html" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
 
     <platform name="android">
+           <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/splash.png" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#F8F9FC" />
+    <preference name="AndroidWindowSplashScreenIconBackgroundColor" value="#F8F9FC" />
         <icon src="www/img/Logo2.png"/>
-        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+        <!-- <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
         <application android:usesCleartextTraffic="true" />
-    </edit-config>
+    </edit-config> -->
     </platform>
-    <preference name="scheme" value="http"/>
-    <preference name="hostname" value="localhost"/>
+    <!-- <preference name="scheme" value="http"/>
+    <preference name="hostname" value="localhost"/> -->
 </widget>
