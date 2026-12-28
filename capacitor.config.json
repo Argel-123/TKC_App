@@ -1,0 +1,12 @@
+{
+  "appId": "com.TKCAPP.tkc",
+  "appName": "TKC App",
+  "webDir": "www",
+  "server": {
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
+

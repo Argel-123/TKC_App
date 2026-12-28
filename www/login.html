@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap:; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; connect-src 'self' https://tkc.onrender.com https://www.google.com">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+        <link rel="stylesheet" href="css/login.css">
+        <link rel="shortcut icon" href="img/Logo2.png" type="image/x-icon">
+        <title>TKC | Login Page</title>
+    </head>
+    <body>
+       <div class="container">
+        <div class="leftsideContainer containers">
+            <!-- <img src="img/BG2.png" alt=""> -->
+             <div class="Title">Welcome<br>Back,</div>
+             <div class="leftTitle">
+                <div class="logoTitle">
+                    <span>T</span>
+                    <span>K</span>
+                    <span>C</span>
+                </div>
+                <p class="logoInfo"><span class="talong">Talong,</span> <span class="kamatis">Kamatis,</span> <span class="cabbage">Cabbage</span></p>
+                <p class="dist">Login your farming Credentials and start your journey with us.</p>
+             </div>
+        </div>
+        <div class="RightsideContainer containers">
+            <form id="form-login">
+                <div class="title">Sign Up <br>
+                    <p>Make your Vegetables Healthy and bring a better Harvest.</p>
+                </div>
+                <div class="google-btn">
+                    <button type="button" id="signin-google">
+                        <div class="btn-img">
+                            <img src="img/Googelog.png" alt="">
+                        </div>
+                        Sign with Goggle
+                    </button>
+                </div>
+                <div class="line">
+                    <div class="lines"></div>
+                    <div class="linetitle">or Sign in with Email</div>
+                    <div class="lines"></div>
+                </div>
+                <div class="inputs">
+                    <div class="input-box">
+                        <p>Email</p>
+                        <input type="email" name="email" id="Email" placeholder="sample@gmail.com">
+                    </div>
+                    <div class="twojoins">
+                        <div class="two-box">
+                        <p>Username</p>
+                        <input type="text" name="username" id="Username" placeholder="Argel@123">
+                    </div>
+                    <div class="two-box">
+                        <p>Role</p>
+                       <Select name="role" class="two-joints">
+                        <option value="">Select role</option>
+                        <option value="farmer">Farmer</option>
+                        <option value="DA">DA</option>
+                       </Select>
+                    </div>
+                    </div>
+                    <div class="input-box">
+                        <p>Password</p>
+                        <input type="password" name="password" id="password" placeholder="••••••••">
+                        <span id="tooglebtn"></span>
+                        <div class="icons" id="toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-off-icon hidden">
+            <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+            <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+            <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+            <path d="m2 2 20 20"/>
+        </svg>
+    </div>
+                    </div>
+                    <div class="validation">
+                        <ul>
+                            <li id="upper">At least one uppercase character.</li>
+                            <li id="number">At least one number.</li>
+                            <li id="special">At least one special character.</li>
+                            <li id="length">At least 8 character</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="button">
+                    <button type="submit">Sign Up</button>
+                </div>
+            </form>
+        </div>
+       </div>
+    </body>
+    <script src="cordova.js"></script>
+    <script src="js/login.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="js/db.js"></script>
+    
+</html>
