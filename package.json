@@ -27,7 +27,12 @@
     ],
     "plugins": {
       "cordova-plugin-network-information": {},
-      "cordova-sqlite-storage": {}
+      "cordova-sqlite-storage": {},
+      "cordova-plugin-googleplus": {
+        "REVERSED_CLIENT_ID": "com.googleusercontent.apps.721143276157-umv5nn6ndrf0ibtrjbmhsleror0a9r2k",
+        "WEB_APPLICATION_CLIENT_ID": "721143276157-fgseuskhdbik27n7bbcjj35dtuhp5blk.apps.googleusercontent.com",
+        "PLAY_SERVICES_VERSION": "15.0.1"
+      }
     }
   },
   "dependencies": {
@@ -38,8 +43,10 @@
     "@powersync/web": "^2.7.2",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^13.2.0",
+    "cordova-plugin-googleplus": "8.5.2",
     "cors": "^2.8.6",
     "express": "^5.3.0",
+    "google-auth-library": "^11.4.1",
     "sqlite3": "^6.0.1"
   }
 }
